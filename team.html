@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | CAPRO - Expert Taxation Professionals</title>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color System */
+            --primary: #0A2463;
+            --primary-light: #1A3B8B;
+            --secondary: #3E92CC;
+            --accent: #FFD166;
+            --dark: #1E1B18;
+            --light: #F7F7FF;
+            --gray: #7D8CA5;
+            
+            /* Typography */
+            --font-main: 'Montserrat', sans-serif;
+            --font-display: 'Playfair Display', serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 3rem;
+            --space-xl: 4rem;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(10, 36, 99, 0.08);
+            --shadow-md: 0 4px 20px rgba(10, 36, 99, 0.12);
+            --shadow-lg: 0 8px 40px rgba(10, 36, 99, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 80px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: var(--space-md);
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .team-hero {
+            background: linear-gradient(rgba(10, 36, 99, 0.9), rgba(10, 36, 99, 0.9)), 
+                        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: var(--space-xl) 0;
+            text-align: center;
+        }
+
+        .team-hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .team-hero p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: var(--space-md) 0;
+            background: rgba(10, 36, 99, 0.05);
+        }
+
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+            gap: var(--space-xs);
+        }
+
+        .breadcrumb ul li {
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb ul li:after {
+            content: '/';
+            margin-left: var(--space-xs);
+            color: var(--gray);
+        }
+
+        .breadcrumb ul li:last-child:after {
+            content: '';
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: var(--space-xl) 0;
+        }
+
+        .team-section h2 {
+            font-family: var(--font-display);
+            color: var(--primary);
+            margin-bottom: var(--space-lg);
+            text-align: center;
+            position: relative;
+        }
+
+        .team-section h2:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-image {
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.05);
+        }
+
+        .team-content {
+            padding: var(--space-md);
+            text-align: center;
+        }
+
+        .team-content h3 {
+            color: var(--primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .team-content .position {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            display: block;
+        }
+
+        .team-content p {
+            margin-bottom: var(--space-md);
+            color: var(--gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* CTA Section */
+        .team-cta {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            padding: var(--space-xl) 0;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-container h2 {
+            font-family: var(--font-display);
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-container p {
+            margin-bottom: var(--space-lg);
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: var(--space-lg) 0 var(--space-md);
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+        .footer-col h4 {
+            margin-bottom: var(--space-sm);
+            position: relative;
+            padding-bottom: 8px;
+        }
+        .footer-col h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--accent);
+        }
+        .footer-about p {
+            margin-bottom: var(--space-sm);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+        .footer-logo span {
+            color: var(--accent);
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+        .footer-links ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            font-size: 0.9rem;
+        }
+        .footer-links ul li a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+        .newsletter-form {
+            display: flex;
+            margin-top: var(--space-sm);
+        }
+        .newsletter-input {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 0.85rem;
+        }
+        .newsletter-btn {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 0 1.2rem;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .newsletter-btn:hover {
+            background: white;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: var(--space-sm);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+        } 
+         .social-links {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all var(--transition-medium);
+            text-decoration: none;
+        }
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+            nav ul {
+                margin-top: var(--space-md);
+            }
+            .team-hero h1 {
+                font-size: 2.5rem;
+            }
+            .team-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .team-hero {
+                padding: var(--space-lg) 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logomain.png" alt="CAPRO">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="team.html" class="active">Team</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="team-hero">
+        <div class="container">
+            <h1>Meet Our Expert Team</h1>
+            <p>Our dedicated professionals bring decades of combined experience to deliver exceptional financial solutions tailored to your needs.</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="team.html">Our Team</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="team-section">
+        <div class="container">
+            <h2>Leadership Team</h2>
+            <div class="team-grid">
+                <!-- Piyush Singla -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="piyush.png" alt="Piyush Singla">
+                    </div>
+                    <div class="team-content">
+                        <h3>Piyush Singla</h3>
+                        <span class="position">Founder & CEO</span>
+                        <p>With over 30 years of experience in taxation and financial advisory, Piyush founded CAPRO with a vision to provide strategic financial solutions.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adam Mitzner -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="adam.png" alt="Adam Mitzner">
+                    </div>
+                    <div class="team-content">
+                        <h3>Adam Mitzner</h3>
+                        <span class="position">Marketing Manager</span>
+                        <p>Adam leads our marketing initiatives with 15 years of experience in digital strategy and brand development for financial services.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="team-cta">
+        <div class="container cta-container">
+            <h2>Ready to Work With Our Experts?</h2>
+            <p>Schedule a consultation with our team to discuss your financial needs and goals.</p>
+            <a href="contact.html" class="btn">Contact Our Team</a>
+        </div>
+    </section>
+   <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col footer-about">
+                    <div class="footer-logo">
+                        <img src="logomain.png" width="70px;">
+                    </div>
+                    <p>Delivering premium financial advisory services since 1992. Our team of Chartered Accountants and CPAs provide strategic solutions for businesses and high-net-worth individuals.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/capro" target="_blank" aria-label="Follow us on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com/caproco" target="_blank" aria-label="Follow us on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/caproco" target="_blank" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/caproco" target="_blank" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/919811233659" target="_blank" aria-label="Chat with us on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col footer-links">
+                    <h4 style="color: #F8F9FF;">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                        <li><a href="#testimonials">Client Success</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-links">
+                    <h4 style="color: #F8F9FF;">Services</h4>
+                    <ul>
+                        <li><a href="#">Tax Advisory</a></li>
+                        <li><a href="#">Audit & Assurance</a></li>
+                        <li><a href="#">Business Consulting</a></li>
+                        <li><a href="#">Wealth Management</a></li>
+                        <li><a href="#">International Tax</a></li>
+                        <li><a href="#">Risk Advisory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h4 style="color: #F8F9FF;">Insights Newsletter</h4>
+                    <p>Subscribe to receive financial strategies, tax updates, and growth insights directly to your inbox.</p>
+                    <form class="newsletter-form" aria-label="Newsletter subscription form">
+                        <label for="newsletter-email" class="sr-only">Your Email Address</label>
+                        <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Your Email Address" required aria-required="true">
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CAPRO.CO.IN. All Rights Reserved. | <a href="#" style="color: #551a8b;">Privacy Policy</a> | <a href="#" style="color: #551a8b;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation for team cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const teamCards = document.querySelectorAll('.team-card');
+            
+            teamCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = `all 0.5s ease ${index * 0.2}s`;
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
